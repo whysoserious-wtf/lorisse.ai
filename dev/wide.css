@@ -1,0 +1,69 @@
+/* lorisse.ai on a wide screen: the page takes its room. Loaded after style.css by the pages
+   under /dev/; under 1100 px nothing here applies, so a phone and a tablet read as before.
+   No colour here: every one is a token of style.css. */
+@media (min-width: 1100px) {
+  .wrap { max-width: min(1560px, 92vw); padding: 0 48px; }
+
+  /* the header */
+  .nav { min-height: 76px; }
+  .brand { font-size: 19px; gap: 12px; }
+  .brand .cb-eye { width: 34px; height: 34px; }
+  .nav nav { font-size: 16px; gap: 8px 32px; }
+
+  /* the hero: the name large, her eye large */
+  .hero { padding: 120px 0 96px; }
+  .hero-row { gap: 80px; }
+  h1 { font-size: clamp(72px, 8vw, 128px); margin-bottom: 24px; }
+  .lede { font-size: 30px; line-height: 1.3; max-width: 24ch; margin-bottom: 40px; }
+  .cta { padding: 18px 34px; font-size: 19px; }
+  .cb-eye.big { width: 360px; height: 360px; }
+  .big .cb-eye-off-in { inset: 3px; }
+  .big .cb-eye-pupil { box-shadow: inset 10px 10px 0 -3px var(--cb-eye-rim); }
+  .stage { width: 360px; gap: 18px; }
+  .say { max-width: 360px; min-height: 1.5em; font-size: 21px; }
+
+  /* a section with a title: the title on the left, what it says on the right */
+  section { padding: 80px 0; }
+  section:has(> h2) { display: grid; grid-template-columns: minmax(280px, 24%) minmax(0, 1fr); column-gap: 80px; align-items: start; }
+  section:has(> h2) > h2 { grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 40px; margin: 0; font-size: 36px; line-height: 1.12; }
+  section:has(> h2) > :not(h2) { grid-column: 2; }
+  p.body { font-size: 18px; max-width: 68ch; margin-bottom: 16px; }
+  h3 { font-size: 22px; margin: 28px 0 12px; }
+
+  /* a section that takes the whole width: its title on top */
+  section.full:has(> h2) { display: block; }
+  section.full > h2 { position: static; margin: 0 0 32px; font-size: 44px; }
+
+  /* the opening: three thoughts side by side */
+  .lead3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; }
+  .lead3 > p.body { margin: 0; max-width: none; font-size: 21px; line-height: 1.5; }
+
+  /* cards: two or three across, each opening with its words in bold on their own line */
+  .cards, .trio { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: 20px; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards > li, .trio > li, .trio > p.body { margin: 0; max-width: none; padding: 26px 28px; border-radius: var(--cb-radius-card); background: var(--cb-surface); box-shadow: var(--cb-shadow-card); color: var(--cb-ink-2); font-size: 17px; }
+  .cards > li > b:first-child, .trio > p.body > b:first-child { display: block; margin-bottom: 8px; font-size: 20px; color: var(--cb-ink); }
+  .trio.doors > li { font-size: 17px; }
+  .trio.doors a { display: block; margin-bottom: 6px; font-size: 20px; }
+
+  /* what sticks: two across */
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; margin-bottom: 8px; }
+  .pair > p.body { margin: 0; max-width: none; }
+
+  /* the steps and the notes breathe */
+  .steps { gap: 12px; max-width: 920px; }
+  .os, .note { max-width: 920px; }
+  .sep { display: none; }
+  .steps li { padding: 16px 20px; font-size: 18px; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; }
+  .steps li::before { width: 30px; height: 30px; font-size: 14px; }
+  .where { font-size: 16.5px; max-width: 72ch; }
+  .note { font-size: 16.5px; }
+
+  /* the prices: the three ways larger */
+  .ways { gap: 24px; }
+  .way { padding: 28px; }
+
+  .made { margin: 24px 0 64px; font-size: 14px; }
+  footer { padding: 40px 0 64px; font-size: 15px; }
+}

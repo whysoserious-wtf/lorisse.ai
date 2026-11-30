@@ -37,6 +37,7 @@
   .doors li { padding: 12px 16px; border-radius: var(--cb-radius-md); background: var(--cb-surface); box-shadow: var(--cb-shadow-card); color: var(--cb-ink-2); }
   .doors a { font-weight: 700; }
 </style>
+<link rel="stylesheet" href="wide.css">
 </head>
 <body>
 <header>
@@ -65,14 +66,16 @@
   </div>
 
   <section>
+    <div class="lead3">
     <p class="body"><b>Lorisse est une mémoire qui est à vous.</b> Ce sont des fichiers, dans un dossier, chez vous. Elle vit dans l'application Claude, comme un plugin&nbsp;: vous l'ajoutez en cinq minutes, vous l'enlevez en un clic.</p>
     <p class="body">Vous parlez avec Claude comme d'habitude. Quand quelque chose compte (une décision, une date, ce qu'une personne vous a dit), <b>Lorisse le range toute seule</b> et vous le dit en une ligne.</p>
     <p class="body">Trois semaines plus tard, vous demandez&nbsp;: «&nbsp;qu'est-ce que je sais sur la chaudière&#8239;?&nbsp;» Lorisse retrouve, relit, et suit le fil jusqu'au devis, à l'artisan, à la date du prochain entretien.</p>
+    </div>
   </section>
 
   <section id="ce-qu-elle-fait">
     <h2>Ce que Lorisse fait aujourd'hui</h2>
-    <ul class="checks">
+    <ul class="checks cards">
       <li><b>Vous parlez, elle range.</b> Une décision, un prix, une promesse&nbsp;: c'est rangé pendant que vous parlez, avec vos mots, et retrouvé quand vous le demandez.</li>
       <li><b>Elle fait ses tiroirs toute seule.</b> Un sujet revient sans avoir sa place&nbsp;: elle lui ouvre un tiroir, et déplace ce qui était mal rangé.</li>
       <li><b>Elle garde vos documents avec.</b> Le devis avec les travaux, la lettre avec le dossier&nbsp;: une copie rangée à côté, l'original reste où il était.</li>
@@ -82,11 +85,13 @@
     </ul>
   </section>
 
-  <section>
+  <section class="full">
     <h2>À vous, vraiment</h2>
+    <div class="trio">
     <p class="body"><b>Des fichiers, pas une boîte noire.</b> Un souvenir, un fichier texte. Vous pouvez les ouvrir, les lire, les copier, sans Lorisse et sans personne.</p>
     <p class="body"><b>Chez vous.</b> Le dossier est sur votre machine. Rien ne part vers nous, jamais. Pas de compte à créer. Le garder aussi en ligne est votre choix, jamais une obligation&nbsp;: si vous lui donnez un dépôt à vous pour l'avoir sur plusieurs machines, Lorisse y envoie votre mémoire, là et nulle part ailleurs.</p>
     <p class="body"><b>Ce que vous marquez confidentiel n'existe pas pour Claude.</b> Ni le texte, ni le titre, ni même le fait qu'il y en ait un. Sauf le tiroir que vous choisissez vous-même de lui ouvrir, pour y travailler avec lui&nbsp;: ce qu'il y lit n'en sort pas.</p>
+    </div>
   </section>
 
   <section id="installer">
@@ -110,10 +115,12 @@
     <p class="where"><b>Ce que vous devez voir&nbsp;:</b> Lorisse dit qu'elle n'a pas encore de mémoire et propose d'en créer une. Répondez oui, puis parlez-lui de vous&nbsp;: qui vous êtes, ce qui remplit vos journées, ce qui ne doit jamais se mélanger. Elle fait vos tiroirs, range ce que vous avez dit, et c'est prêt. Vous n'avez rien à savoir des dossiers.</p>
 
     <h3>Si quelque chose coince</h3>
+    <div class="pair">
     <p class="body"><b>«&nbsp;plop&nbsp;» ne donne rien.</b> Vous êtes sans doute dans une conversation ordinaire. Lorisse ne vit que dans l'onglet <b>Code</b> et dans <b>Cowork</b>, là où Claude peut lancer un programme sur votre machine.</p>
     <p class="body"><b>Vous avez déjà un dossier de mémoire.</b> Donnez-le dans <b>Memory folder</b>&nbsp;: c'est le dossier qui contient le fichier <code>config.yaml</code>, pas l'un de ses sous-dossiers. Pour le changer plus tard&nbsp;: <b>Customize</b>, <b>Plugins</b>, puis Lorisse.</p>
     <p class="body"><b>Vous avez changé un réglage et rien ne bouge.</b> Ouvrez une nouvelle conversation&nbsp;: celle qui était ouverte garde l'ancien.</p>
     <p class="body"><b>Vous voulez savoir où elle lit.</b> Demandez «&nbsp;Lorisse, où es-tu&#8239;?&nbsp;»&nbsp;: elle répond avec le dossier et sa version.</p>
+    </div>
 
     <h3>Le premier jour ne part pas de zéro</h3>
     <p class="body">Votre assistant vous connaît déjà un peu. Lorisse vous donne un texte à copier&nbsp;: vous le collez chez lui, vous rapportez sa réponse, et tout ce qu'il savait de vous devient vos premiers souvenirs, datés, avec vos mots.</p>
@@ -125,10 +132,10 @@
   <section id="construite">
     <h2>Comment elle est construite</h2>
     <p class="body">Lorisse est construite avec une méthode de la maison <a href="https://whysoserious.wtf/">why so serious</a>&nbsp;: chaque partie dit ce qu'elle fait, ce qu'elle promet, et comment chaque promesse se vérifie. Trois portes, si l'envie vous prend&nbsp;:</p>
-    <ul class="doors">
-      <li><a href="https://github.com/whysoserious-wtf/lorisse">Les sources</a>, si vous voulez vraiment aller voir.</li>
-      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/CONTRACT.md">Le contrat</a>, ce que l'on a décidé ensemble.</li>
-      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/VALIDATION.md">La validation</a>, si vous voulez vérifier comment ça marche.</li>
+    <ul class="doors trio">
+      <li><a href="https://github.com/whysoserious-wtf/lorisse">Les sources</a><span class="sep">, </span>si vous voulez vraiment aller voir.</li>
+      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/CONTRACT.md">Le contrat</a><span class="sep">, </span>ce que l'on a décidé ensemble.</li>
+      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/VALIDATION.md">La validation</a><span class="sep">, </span>si vous voulez vérifier comment ça marche.</li>
     </ul>
   </section>
 
