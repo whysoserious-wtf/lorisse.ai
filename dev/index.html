@@ -61,14 +61,9 @@
   .soon .tag { margin: 0; }
   .cta.off { opacity: .55; cursor: default; }
   .free { margin: 14px 0 0; color: var(--cb-ink-3); font-size: 15.5px; }
-  /* the eye comes down with the reader: once the hero's eye has left the screen, a second one
-     hangs from the top edge, in the middle, cut by the edge above its pupil, and keeps looking */
-  .dock { position: fixed; top: 0; left: 50%; z-index: 20; translate: -50% -110%; transition: translate .4s ease; pointer-events: none; }
-  .dock.is-down { translate: -50% -22%; }
-  .dock .cb-eye { display: block; width: 132px; height: 132px; }
-  .dock .cb-eye-pupil { transition: translate .12s ease-out; box-shadow: inset 4px 4px 0 -1.5px var(--cb-eye-rim); }
-  @media (max-width: 640px) { .dock .cb-eye { width: 96px; height: 96px; } }
-  @media (prefers-reduced-motion: reduce) { .dock { transition: none; } }
+  /* the eye comes down with the reader: when the top of the screen reaches the dark between her
+     upper quarter and her pupil, she stops there, cut by the edge, and stays; she goes back up with the page */
+  .cb-eye.big.is-stuck { position: fixed; z-index: 20; }
 </style>
 <link rel="stylesheet" href="wide.css">
 </head>
@@ -84,8 +79,6 @@
     </nav>
   </div>
 </header>
-
-<div class="dock" id="dock" aria-hidden="true"><span class="cb-eye"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span></div>
 
 <main class="wrap">
   <div class="hero hero-row">
@@ -289,25 +282,33 @@
     speak(c.say);
     back = setTimeout(story, CLICK_MS);
   }
-  // The second eye, hung from the top edge once the first has left the screen.
-  var dock = document.getElementById("dock");
-  var dockEye = dock && dock.querySelector(".cb-eye"), dockPupil = dockEye && dockEye.querySelector(".cb-eye-pupil");
-  if (dock && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      var seen = entries[0];
-      dock.classList.toggle("is-down", !seen.isIntersecting && seen.boundingClientRect.top < 0);
-    }).observe(stage);
-  }
-  function look(el, p, e) {
-    var r = el.getBoundingClientRect(), s = r.width || 1;
+
+  function aim(e) {
+    var r = eye.getBoundingClientRect(), s = r.width || 1;
     var dx = e.clientX - (r.left + s / 2), dy = e.clientY - (r.top + s / 2), d = Math.hypot(dx, dy) || 1;
     var reach = s * 0.1 * Math.min(1, d / 480);
-    p.style.setProperty("translate", (dx / d * reach).toFixed(1) + "px " + (dy / d * reach).toFixed(1) + "px");
+    pupil.style.setProperty("translate", (dx / d * reach).toFixed(1) + "px " + (dy / d * reach).toFixed(1) + "px");
   }
-  function aim(e) {
-    look(eye, pupil, e);
-    if (dockEye && dockPupil) look(dockEye, dockPupil, e);
+  // She comes down with the page. CUT is how much of her the top edge hides once she stays:
+  // a fifth, which falls in the dark between the coloured quarter and the pupil.
+  var CUT = 0.2, waiting = false;
+  function place() {
+    waiting = false;
+    var size = eye.offsetWidth, box = stage.getBoundingClientRect();
+    if (box.top <= -CUT * size) {
+      stage.style.minHeight = stage.style.minHeight || stage.offsetHeight + "px";
+      eye.classList.add("is-stuck");
+      eye.style.top = (-CUT * size).toFixed(1) + "px";
+      eye.style.left = (box.left + (box.width - size) / 2).toFixed(1) + "px";
+    } else if (eye.classList.contains("is-stuck")) {
+      eye.classList.remove("is-stuck");
+      eye.style.top = ""; eye.style.left = ""; stage.style.minHeight = "";
+    }
   }
+  function later() { if (!waiting) { waiting = true; requestAnimationFrame(place); } }
+  window.addEventListener("scroll", later, { passive: true });
+  window.addEventListener("resize", later);
+  place();
 
   stage.addEventListener("click", click);
   eye.addEventListener("keydown", function (e) {
