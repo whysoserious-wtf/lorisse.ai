@@ -17,7 +17,7 @@
   @media (max-width: 820px) { .cb-eye.big { width: 150px; height: 150px; } }
   @media (max-width: 640px) { .hero-row { gap: 16px; } .cb-eye.big { width: 92px; height: 92px; } .big .cb-eye-pupil { box-shadow: inset 3px 3px 0 -1px var(--cb-eye-rim); } }
   /* the eye is alive: it follows the pointer, says a word underneath, and answers a click */
-  .stage { display: grid; justify-items: center; gap: 10px; width: 220px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .stage { display: grid; justify-items: center; gap: 4px; width: 220px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
   .stage .cb-eye:focus-visible { outline: 2px solid var(--cb-blue); outline-offset: 8px; }
   .say { margin: 0; min-height: 1.5em; max-width: 220px; text-align: center; font-size: 16px; line-height: 1.35; color: var(--cb-ink-2); }
   .say i { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--cb-ink-3); }
@@ -35,6 +35,35 @@
   .doors { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .doors li { padding: 12px 16px; border-radius: var(--cb-radius-md); background: var(--cb-surface); box-shadow: var(--cb-shadow-card); color: var(--cb-ink-2); }
   .doors a { font-weight: 700; }
+  /* the proof: the contract a person reads, beside what the machine checked */
+  .tag { display: inline-block; margin: 0 0 14px; padding: 3px 12px; border-radius: var(--cb-radius-pill); background: var(--cb-orange-soft); color: var(--cb-orange); font-size: 13.5px; font-weight: 600; }
+  .proof { display: grid; gap: 14px; margin: 22px 0 14px; }
+  @media (min-width: 820px) { .proof { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; } }
+  .sheet { margin: 0; padding: 18px 20px; border-radius: var(--cb-radius-card); background: var(--cb-surface); box-shadow: var(--cb-shadow-card); }
+  .sheet h3 { margin: 0 0 12px; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--cb-ink-3); }
+  .clauses { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--cb-ink-2); }
+  .clauses li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 10px; }
+  .clauses code { font-family: var(--cb-font-mono); font-size: 13.5px; color: var(--cb-blue); padding-top: 3px; }
+  .gate { background: var(--cb-eye-core); color: #c9d8e4; }
+  .gate h3 { color: #7f96a8; }
+  .gate ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-family: var(--cb-font-mono); font-size: 13.5px; line-height: 1.45; }
+  .gate li { display: grid; gap: 6px; }
+  .gate .ok { color: #3ddc97; }
+  .gate .id { color: #4cc9f0; }
+  .gate .verdict { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #1a2b3b; font-family: var(--cb-font-mono); font-size: 15px; font-weight: 700; color: #3ddc97; }
+  .story { border-left: 3px solid var(--cb-pink); padding-left: 18px; margin-top: 26px; }
+  .clauses.plain li { grid-template-columns: 8.4em minmax(0, 1fr); }
+  .clauses .yes { color: var(--cb-green); font-weight: 600; }
+  .clauses .no { color: var(--cb-pink); font-weight: 600; }
+  .gate li { grid-template-columns: 2.2em minmax(0, 1fr); }
+  .soon { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 10px; }
+  .soon .tag { margin: 0; }
+  .cta.off { opacity: .55; cursor: default; }
+  .free { margin: 14px 0 0; color: var(--cb-ink-3); font-size: 15.5px; }
+  /* the eye comes down with the reader: when the top of the screen reaches the dark between her
+     upper quarter and her pupil, she stops there, cut by the edge, and stays; she goes back up with the page */
+  .cb-eye.big.is-stuck { position: fixed; z-index: 20; }
+  .say.is-stuck { position: fixed; z-index: 20; margin: 0; }
 </style>
 <link rel="stylesheet" href="wide.css">
 </head>
@@ -43,10 +72,10 @@
   <div class="wrap nav">
     <a class="brand" href="./"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span> lorisse.ai</a>
     <nav aria-label="Les pages">
-      <a href="#ce-qu-elle-fait">Ce qu'elle fait</a>
-      <a href="#installer">Installer</a>
+      <a href="#ce-qu-elle-fait">Ce que ça change</a>
+      <a href="#a-vous">À vous</a>
+      <a href="#ses-agents">Ses agents</a>
       <a href="#construite">Comment elle est construite</a>
-      <a href="prix/">Les prix</a>
     </nav>
   </div>
 </header>
@@ -55,8 +84,9 @@
   <div class="hero hero-row">
     <div>
       <h1>Lorisse</h1>
-      <p class="lede">Une mémoire qui est à vous, dans des fichiers que vous pouvez lire.</p>
-      <a class="cta" href="#installer">Installer Lorisse <span aria-hidden="true">→</span></a>
+      <p class="lede">Une mémoire qui est à vous. Et une assistante qui a la sienne.</p>
+      <a class="cta" href="#installer">Installer le plugin <span aria-hidden="true">→</span></a>
+      <p class="free">Gratuit. Un clic, puis un mot&nbsp;: plop.</p>
     </div>
     <div class="stage" id="stage">
       <span class="cb-eye big" id="eye" role="button" tabindex="0" aria-label="L'œil de Lorisse"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-q cb-eye-q--3"></span><span class="cb-eye-q cb-eye-q--4"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span>
@@ -66,85 +96,95 @@
 
   <section>
     <div class="lead3">
-    <p class="body"><b>Lorisse est une mémoire qui est à vous.</b> Ce sont des fichiers, dans un dossier, chez vous. Elle vit dans l'application Claude, comme un plugin&nbsp;: vous l'ajoutez en cinq minutes, vous l'enlevez en un clic.</p>
-    <p class="body">Vous parlez avec Claude comme d'habitude. Quand quelque chose compte (une décision, une date, ce qu'une personne vous a dit), <b>Lorisse le range toute seule</b> et vous le dit en une ligne.</p>
-    <p class="body">Trois semaines plus tard, vous demandez&nbsp;: «&nbsp;qu'est-ce que je sais sur la chaudière&#8239;?&nbsp;» Lorisse retrouve, relit, et suit le fil jusqu'au devis, à l'artisan, à la date du prochain entretien.</p>
+    <p class="body"><b>Vous parlez, elle se souvient.</b> Une date, un prix, une décision&nbsp;: vous le dites une fois, comme à quelqu'un. Elle le garde, et vous le retrouve.</p>
+    <p class="body"><b>Elle a aussi sa mémoire à elle.</b> Vos habitudes, votre façon de travailler, ce que vous voulez et comment vous le voulez&nbsp;: elle s'en souvient d'une fois sur l'autre.</p>
+    <p class="body"><b>Un plugin de Claude, et c'est parti.</b> Elle s'ajoute à Claude Code en un clic. Vous écrivez «&nbsp;plop&nbsp;». C'est gratuit.</p>
     </div>
   </section>
 
   <section id="ce-qu-elle-fait">
-    <h2>Ce que Lorisse fait aujourd'hui</h2>
+    <h2>Ce que ça change pour vous</h2>
+    <p class="body">Trois semaines après en avoir parlé, vous demandez&nbsp;: «&nbsp;qu'est-ce que je sais sur la chaudière&#8239;?&nbsp;» Elle retrouve le devis, le nom de l'artisan, la date du prochain entretien. <b>Vous n'avez plus à tout porter dans votre tête</b>, ni à chercher dans vos mails, vos notes et vos photos où vous aviez mis ça.</p>
     <ul class="checks cards">
-      <li><b>Vous parlez, elle range.</b> Une décision, un prix, une promesse&nbsp;: c'est rangé pendant que vous parlez, avec vos mots, et retrouvé quand vous le demandez.</li>
-      <li><b>Elle fait ses tiroirs toute seule.</b> Un sujet revient sans avoir sa place&nbsp;: elle lui ouvre un tiroir, et déplace ce qui était mal rangé.</li>
-      <li><b>Elle garde vos documents avec.</b> Le devis avec les travaux, la lettre avec le dossier&nbsp;: une copie rangée à côté, l'original reste où il était.</li>
-      <li><b>Chaque changement se reprend.</b> «&nbsp;Annule ça&nbsp;», et c'est défait. Ce qui n'est plus vrai est mis de côté, jamais effacé.</li>
-      <li><b>Elle ne touche à rien sans votre règle.</b> Rien sur vos mails ou vos fichiers sans la règle que vous lui avez donnée&nbsp;; la première fois, elle vous la demande, une seule fois.</li>
-      <li><b>Une mémoire par personne.</b> Deux personnes d'une même maison ont chacune la sienne, jamais mélangées.</li>
+      <li><b>Elle retient ce qui compte.</b> Pas tout ce que vous dites&nbsp;: ce qui servira. Une date, une décision, un nom, un montant. Elle vous dit en une ligne ce qu'elle a gardé.</li>
+      <li><b>Elle retrouve quand vous demandez.</b> Avec vos mots à vous, sans chercher le bon dossier. Elle relit, et vous répond.</li>
+      <li><b>Elle sait comment vous aimez travailler.</b> Ce que vous voulez, comment vous voulez que ce soit fait, ce qui vous agace&nbsp;: vous le dites une fois, elle s'en souvient la fois d'après.</li>
+      <li><b>Elle range vos papiers avec.</b> Le devis avec les travaux, la lettre avec le dossier. Vous retrouvez les deux ensemble.</li>
+      <li><b>Rien ne se perd.</b> Elle s'est trompée&#8239;? «&nbsp;Annule ça&nbsp;», et c'est défait. Ce qui n'est plus vrai est mis de côté, jamais effacé.</li>
+      <li><b>Chacun la sienne.</b> Deux personnes d'une même maison ont chacune leur mémoire. Elles ne se mélangent jamais.</li>
     </ul>
   </section>
 
-  <section class="full">
+  <section class="full" id="a-vous">
     <h2>À vous, vraiment</h2>
     <div class="trio">
-    <p class="body"><b>Des fichiers, pas une boîte noire.</b> Un souvenir, un fichier texte. Vous pouvez les ouvrir, les lire, les copier, sans Lorisse et sans personne.</p>
-    <p class="body"><b>Chez vous.</b> Le dossier est sur votre machine. Rien ne part vers nous, jamais. Pas de compte à créer. Le garder aussi en ligne est votre choix, jamais une obligation&nbsp;: si vous lui donnez un dépôt à vous pour l'avoir sur plusieurs machines, Lorisse y envoie votre mémoire, là et nulle part ailleurs.</p>
-    <p class="body"><b>Ce que vous marquez confidentiel n'existe pas pour Claude.</b> Ni le texte, ni le titre, ni même le fait qu'il y en ait un. Sauf le tiroir que vous choisissez vous-même de lui ouvrir, pour y travailler avec lui&nbsp;: ce qu'il y lit n'en sort pas.</p>
+    <p class="body"><b>Vous pouvez tout lire.</b> Chaque souvenir est une petite page de texte. Vous pouvez l'ouvrir, la corriger, la copier, sans Lorisse et sans personne.</p>
+    <p class="body"><b>C'est chez vous.</b> Votre mémoire est dans un dossier de votre ordinateur. Rien ne part vers nous, jamais. Il n'y a pas de compte à créer chez nous.</p>
+    <p class="body"><b>Ce qui est confidentiel le reste.</b> Ce que vous mettez de côté comme confidentiel, l'assistant ne le voit pas&nbsp;: ni le texte, ni le titre, ni même qu'il existe.</p>
     </div>
   </section>
 
   <section id="installer">
-    <h2>Installer Lorisse</h2>
-    <p class="body">Cinq minutes. Tout se passe dans l'application Claude, et tout s'enlève en un clic.</p>
-    <div class="os">
-      <input type="radio" name="os" id="os-win" checked>
-      <input type="radio" name="os" id="os-mac">
-      <div class="seg" role="group" aria-label="Votre machine"><label for="os-win">Windows</label><label for="os-mac">Mac</label></div>
-      <div class="pane pane-win note"><p>Dans l'application Claude pour <b>Windows</b>&nbsp;:</p></div>
-      <div class="pane pane-mac note"><p>Dans l'application Claude pour <b>Mac</b>&nbsp;:</p></div>
+    <h2>Un clic, un mot</h2>
+    <p class="body">Lorisse s'ajoute à Claude Code, dans l'application Claude. Vous cliquez pour l'installer. Ensuite, la seule chose à faire, c'est d'écrire <b>«&nbsp;plop&nbsp;»</b>.</p>
+    <p class="body">Elle se présente, vous lui parlez de vous, et elle fait le reste. Vous n'avez rien à régler et rien à savoir des dossiers. <b>Et c'est gratuit.</b></p>
+    <p class="soon"><span class="cta off" aria-disabled="true">Installer le plugin</span> <span class="tag">Bientôt</span></p>
+  </section>
+
+  <section id="ses-agents" class="full">
+    <h2>Elle travaille quand vous n'êtes pas là</h2>
+    <p class="tag">En essai chez nous</p>
+    <p class="body">Chaque matin, avant votre café, Lorisse a lu vos mails. Elle vous dit ce qui attend une réponse de vous, ce qui est seulement à savoir, et l'essentiel de vos lettres d'information. Personne n'a eu besoin d'être devant l'écran.</p>
+    <p class="body"><b>Et là, une question se pose&nbsp;: qu'a-t-elle le droit de faire, toute seule&#8239;?</b> Vous n'avez pas à nous croire sur parole. C'est écrit, en clair, et c'est vérifié.</p>
+    <div class="proof">
+      <div class="sheet">
+        <h3>Ce qui est écrit</h3>
+        <ul class="clauses plain">
+          <li><span class="yes">Elle peut</span><span>lire vos mails, et ajouter à votre mémoire ce qu'elle en retient.</span></li>
+          <li><span class="no">Elle ne peut pas</span><span>envoyer un mail, y répondre, en déplacer ou en supprimer un.</span></li>
+          <li><span class="no">Elle ne peut pas</span><span>toucher à vos fichiers, ni à quoi que ce soit d'autre.</span></li>
+          <li><span class="no">Elle n'obéit pas</span><span>à un mail qui lui donne un ordre&nbsp;: elle vous le signale.</span></li>
+          <li><span class="no">Elle ne garde pas</span><span>le texte de vos mails. Il reste son résumé, dans votre mémoire.</span></li>
+        </ul>
+      </div>
+      <div class="sheet gate" aria-label="Le résultat de la vérification">
+        <h3>Ce qui est vérifié</h3>
+        <ul>
+          <li><span class="ok">ok</span><span>elle n'a que les outils de sa liste</span></li>
+          <li><span class="ok">ok</span><span>tout le reste est hors de sa portée</span></li>
+          <li><span class="ok">ok</span><span>on lui fait tenter l'interdit&nbsp;: c'est refusé</span></li>
+          <li><span class="ok">ok</span><span>elle n'a rien laissé de ce qu'elle a lu</span></li>
+        </ul>
+        <p class="verdict">tout est vert</p>
+      </div>
     </div>
-    <p class="body">Les boutons de l'application sont en anglais&nbsp;: ils sont écrits ici tels que vous les verrez.</p>
-    <ol class="steps">
-      <li><span>Ouvrez <b>Customize</b>, puis <b>Plugins</b>.</span></li>
-      <li><span>Choisissez <b>Add</b>, puis <b>Add marketplace</b>. Dans la case, tapez <code>whysoserious-wtf/lorisse</code> et validez. Lorisse apparaît dans la liste.</span></li>
-      <li><span>Sur la ligne de Lorisse, choisissez <b>Install</b>.</span></li>
-      <li><span>Une fenêtre peut demander <b>Memory folder</b>. La première fois, laissez la case vide et enregistrez&nbsp;: Lorisse créera votre dossier avec vous.</span></li>
-      <li><span>Ouvrez une <b>nouvelle</b> conversation dans l'onglet <b>Code</b>, et tapez «&nbsp;plop&nbsp;».</span></li>
-    </ol>
-    <p class="where"><b>Ce que vous devez voir&nbsp;:</b> Lorisse dit qu'elle n'a pas encore de mémoire et propose d'en créer une. Répondez oui, puis parlez-lui de vous&nbsp;: qui vous êtes, ce qui remplit vos journées, ce qui ne doit jamais se mélanger. Elle fait vos tiroirs, range ce que vous avez dit, et c'est prêt. Vous n'avez rien à savoir des dossiers.</p>
-
-    <h3>Si quelque chose coince</h3>
-    <div class="pair">
-    <p class="body"><b>«&nbsp;plop&nbsp;» ne donne rien.</b> Vous êtes sans doute dans une conversation ordinaire. Lorisse ne vit que dans l'onglet <b>Code</b> et dans <b>Cowork</b>, là où Claude peut lancer un programme sur votre machine.</p>
-    <p class="body"><b>Vous avez déjà un dossier de mémoire.</b> Donnez-le dans <b>Memory folder</b>&nbsp;: c'est le dossier qui contient le fichier <code>config.yaml</code>, pas l'un de ses sous-dossiers. Pour le changer plus tard&nbsp;: <b>Customize</b>, <b>Plugins</b>, puis Lorisse.</p>
-    <p class="body"><b>Vous avez changé un réglage et rien ne bouge.</b> Ouvrez une nouvelle conversation&nbsp;: celle qui était ouverte garde l'ancien.</p>
-    <p class="body"><b>Vous voulez savoir où elle lit.</b> Demandez «&nbsp;Lorisse, où es-tu&#8239;?&nbsp;»&nbsp;: elle répond avec le dossier et sa version.</p>
+    <div class="story">
+    <p class="body"><b>Une histoire vraie.</b> Le deuxième jour, la vérification est passée au rouge&nbsp;: notre propre agent venait de lire un fichier qu'il n'avait pas à lire. On le lui avait pourtant interdit, par écrit.</p>
+    <p class="body">Nous ne lui avons pas redit de ne pas le faire. Nous lui avons retiré le moyen de le faire. <b>Une consigne, c'est un souhait. Lorisse est faite pour que les limites tiennent sans compter sur la bonne volonté de la machine.</b></p>
     </div>
-
-    <h3>Le premier jour ne part pas de zéro</h3>
-    <p class="body">Votre assistant vous connaît déjà un peu. Lorisse vous donne un texte à copier&nbsp;: vous le collez chez lui, vous rapportez sa réponse, et tout ce qu'il savait de vous devient vos premiers souvenirs, datés, avec vos mots.</p>
-
-    <h3>Quand une nouvelle version arrive</h3>
-    <p class="body">Dans <b>Plugins</b>, ouvrez Lorisse et choisissez <b>Update</b>. Puis fermez l'application et rouvrez-la&nbsp;: tant qu'elle tourne, elle garde l'ancienne version en main. Vos souvenirs ne bougent pas&nbsp;: ils sont dans votre dossier, pas dans le plugin. Lorisse vous dit elle-même ce qui a changé&nbsp;; la liste est sur <a href="nouveautes/">la page des nouveautés</a>.</p>
+    <h3>Pour ça, il lui faut un endroit à elle</h3>
+    <p class="body">Un agent qui travaille la nuit ne peut pas vivre dans un ordinateur éteint. Il lui faut un petit serveur, allumé jour et nuit, à votre nom&nbsp;: c'est là qu'elle lit, qu'elle range, et que vous la retrouvez depuis votre téléphone.</p>
+    <p class="soon"><span class="cta off" aria-disabled="true">Faire tourner Lorisse chez vous</span> <span class="tag">Bientôt</span></p>
   </section>
 
   <section id="construite">
     <h2>Comment elle est construite</h2>
-    <p class="body">Lorisse est construite avec une méthode de la maison <a href="https://whysoserious.wtf/">why so serious</a>&nbsp;: chaque partie dit ce qu'elle fait, ce qu'elle promet, et comment chaque promesse se vérifie. Trois portes, si l'envie vous prend&nbsp;:</p>
+    <p class="body">Lorisse est écrite par une IA. Alors comment savoir ce qu'elle fait vraiment&#8239;? Avec une méthode&nbsp;: chaque partie dit ce qu'elle promet, en phrases courtes, et chaque promesse est vérifiée. <b>On lit les promesses, pas le code.</b></p>
+    <p class="body">C'est la méthode de la maison <a href="https://whysoserious.wtf/">why so serious</a>. Elle est publique, comme Lorisse. Trois portes, si l'envie vous prend&nbsp;:</p>
     <ul class="doors trio">
-      <li><a href="https://github.com/whysoserious-wtf/lorisse">Les sources</a><span class="sep">, </span>si vous voulez vraiment aller voir.</li>
-      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/CONTRACT.md">Le contrat</a><span class="sep">, </span>ce que l'on a décidé ensemble.</li>
-      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/VALIDATION.md">La validation</a><span class="sep">, </span>si vous voulez vérifier comment ça marche.</li>
+      <li><a href="https://whysoserious.wtf/fr/method/">La méthode</a><span class="sep">, </span>en une page.</li>
+      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/CONTRACT.md">Le contrat</a><span class="sep">, </span>ce que Lorisse promet.</li>
+      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/VALIDATION.md">La validation</a><span class="sep">, </span>comment c'est vérifié.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>Bientôt</h2>
-    <p class="body">Vos documents rangés tout seuls à leur arrivée, les gros fichiers gardés là où ils sont, et Lorisse sur votre téléphone.</p>
-    <p class="body">Lorisse est gratuite sur votre machine. Ce qui se paie un jour, c'est notre temps&nbsp;: <a href="prix/">les prix</a>.</p>
+  <section id="ailleurs">
+    <h2>Vous préférez faire autrement&#8239;?</h2>
+    <p class="body">Allez-y. Il existe de très bons projets libres pour avoir son propre assistant chez soi, faits proprement, par des gens qui partagent leur travail. OpenClaw en est un. Regardez-les, vraiment.</p>
+    <p class="body"><b>Ce que nous proposons, nous, c'est notre façon de faire&nbsp;:</b> celle que nous utilisons tous les jours, avec des limites qu'on peut lire et vérifier. Et de venir l'installer chez vous.</p>
   </section>
 
-  <p class="made">Fait avec l'IA, à lire comme tel. Rien ici n'est garanti&#8239;; ce que cela fait sur votre machine vous appartient.</p>
+  <p class="made">Fait par why so serious, avec l'IA, à lire comme tel. Rien ici n'est garanti&#8239;; ce que cela fait sur votre machine vous appartient.</p>
 </main>
 
 <footer>
@@ -243,12 +283,40 @@
     speak(c.say);
     back = setTimeout(story, CLICK_MS);
   }
+
   function aim(e) {
     var r = eye.getBoundingClientRect(), s = r.width || 1;
     var dx = e.clientX - (r.left + s / 2), dy = e.clientY - (r.top + s / 2), d = Math.hypot(dx, dy) || 1;
     var reach = s * 0.1 * Math.min(1, d / 480);
     pupil.style.setProperty("translate", (dx / d * reach).toFixed(1) + "px " + (dy / d * reach).toFixed(1) + "px");
   }
+  // She comes down with the page. CUT is how much of her the top edge hides once she stays:
+  // a fifth, which falls in the dark between the coloured quarter and the pupil.
+  var CUT = 0.2, waiting = false;
+  function place() {
+    waiting = false;
+    var size = eye.offsetWidth, box = stage.getBoundingClientRect();
+    if (box.top <= -CUT * size) {
+      stage.style.minHeight = stage.style.minHeight || stage.offsetHeight + "px";
+      eye.classList.add("is-stuck");
+      eye.style.top = (-CUT * size).toFixed(1) + "px";
+      eye.style.left = (box.left + (box.width - size) / 2).toFixed(1) + "px";
+      // her line is part of her: it comes down with her, just under
+      say.classList.add("is-stuck");
+      say.style.top = ((1 - CUT) * size + 4).toFixed(1) + "px";
+      say.style.left = box.left.toFixed(1) + "px";
+      say.style.width = box.width.toFixed(1) + "px";
+    } else if (eye.classList.contains("is-stuck")) {
+      eye.classList.remove("is-stuck");
+      eye.style.top = ""; eye.style.left = ""; stage.style.minHeight = "";
+      say.classList.remove("is-stuck");
+      say.style.top = ""; say.style.left = ""; say.style.width = "";
+    }
+  }
+  function later() { if (!waiting) { waiting = true; requestAnimationFrame(place); } }
+  window.addEventListener("scroll", later, { passive: true });
+  window.addEventListener("resize", later);
+  place();
 
   stage.addEventListener("click", click);
   eye.addEventListener("keydown", function (e) {
