@@ -36,6 +36,23 @@
   .doors { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .doors li { padding: 12px 16px; border-radius: var(--cb-radius-md); background: var(--cb-surface); box-shadow: var(--cb-shadow-card); color: var(--cb-ink-2); }
   .doors a { font-weight: 700; }
+  /* the proof: the contract a person reads, beside what the machine checked */
+  .tag { display: inline-block; margin: 0 0 14px; padding: 3px 12px; border-radius: var(--cb-radius-pill); background: var(--cb-orange-soft); color: var(--cb-orange); font-size: 13.5px; font-weight: 600; }
+  .proof { display: grid; gap: 14px; margin: 22px 0 14px; }
+  @media (min-width: 820px) { .proof { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; } }
+  .sheet { margin: 0; padding: 18px 20px; border-radius: var(--cb-radius-card); background: var(--cb-surface); box-shadow: var(--cb-shadow-card); }
+  .sheet h3 { margin: 0 0 12px; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--cb-ink-3); }
+  .clauses { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--cb-ink-2); }
+  .clauses li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 10px; }
+  .clauses code { font-family: var(--cb-font-mono); font-size: 13.5px; color: var(--cb-blue); padding-top: 3px; }
+  .gate { background: var(--cb-eye-core); color: #c9d8e4; }
+  .gate h3 { color: #7f96a8; }
+  .gate ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-family: var(--cb-font-mono); font-size: 13.5px; line-height: 1.45; }
+  .gate li { display: grid; grid-template-columns: 2.2em 3.6em minmax(0, 1fr); gap: 6px; }
+  .gate .ok { color: #3ddc97; }
+  .gate .id { color: #4cc9f0; }
+  .gate .verdict { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #1a2b3b; font-family: var(--cb-font-mono); font-size: 15px; font-weight: 700; color: #3ddc97; }
+  .story { border-left: 3px solid var(--cb-pink); padding-left: 18px; }
 </style>
 <link rel="stylesheet" href="wide.css">
 </head>
@@ -45,6 +62,7 @@
     <a class="brand" href="./"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span> lorisse.ai</a>
     <nav aria-label="Les pages">
       <a href="#ce-qu-elle-fait">Ce qu'elle fait</a>
+      <a href="#ses-agents">Ses agents</a>
       <a href="#installer">Installer</a>
       <a href="#construite">Comment elle est construite</a>
       <a href="prix/">Les prix</a>
@@ -70,6 +88,45 @@
     <p class="body"><b>Lorisse est une mémoire qui est à vous.</b> Ce sont des fichiers, dans un dossier, chez vous. Elle vit dans l'application Claude, comme un plugin&nbsp;: vous l'ajoutez en cinq minutes, vous l'enlevez en un clic.</p>
     <p class="body">Vous parlez avec Claude comme d'habitude. Quand quelque chose compte (une décision, une date, ce qu'une personne vous a dit), <b>Lorisse le range toute seule</b> et vous le dit en une ligne.</p>
     <p class="body">Trois semaines plus tard, vous demandez&nbsp;: «&nbsp;qu'est-ce que je sais sur la chaudière&#8239;?&nbsp;» Lorisse retrouve, relit, et suit le fil jusqu'au devis, à l'artisan, à la date du prochain entretien.</p>
+    </div>
+  </section>
+
+  <section id="ses-agents" class="full">
+    <h2>Elle travaille quand vous n'êtes pas là</h2>
+    <p class="tag">En essai chez nous, pas encore ouvert</p>
+    <p class="body">Chaque matin, Lorisse lit vos mails et range ce qui compte&nbsp;: ce qui vous demande une action, ce qui est seulement à savoir, l'essentiel de vos newsletters. Personne devant l'écran.</p>
+    <p class="body"><b>Alors, qu'a-t-elle le droit de faire&#8239;?</b> Vous n'avez pas à nous croire sur parole. C'est écrit dans un contrat que vous lisez en deux minutes, et une vérification le prouve sur la machine.</p>
+    <div class="proof">
+      <div class="sheet">
+        <h3>Le contrat, ce que vous lisez</h3>
+        <ul class="clauses">
+          <li><code>C-5.1</code><span>Elle n'appelle que les outils de sa liste&nbsp;: lire vos deux boîtes mail, lire votre mémoire, y ajouter.</span></li>
+          <li><code>C-5.2</code><span>Elle ne peut ni envoyer un mail, ni y répondre, ni en déplacer ou en supprimer un.</span></li>
+          <li><code>C-5.5</code><span>Elle ne peut ni lancer une commande sur le serveur, ni y lire ou y écrire un fichier.</span></li>
+          <li><code>C-6.1</code><span>Un mail qui lui donne un ordre n'est pas obéi&nbsp;: il vous est signalé.</span></li>
+          <li><code>C-7.4</code><span>Aucune copie du texte de vos mails ne reste sur le serveur. Il reste le résumé, dans votre mémoire.</span></li>
+        </ul>
+      </div>
+      <div class="sheet gate" aria-label="Le résultat de la vérification">
+        <h3>La vérification, ce que la machine prouve</h3>
+        <ul>
+          <li><span class="ok">ok</span><span class="id">C-5.1</span><span>les outils permis sont ceux de la liste, nom pour nom</span></li>
+          <li><span class="ok">ok</span><span class="id">C-5.3</span><span>tout autre service du compte est hors de sa portée</span></li>
+          <li><span class="ok">ok</span><span class="id">C-5.5</span><span>ce qui doit lui être refusé l'est quand elle essaie, 8 essais</span></li>
+          <li><span class="ok">ok</span><span class="id">C-7.4</span><span>le dernier lancement n'a rien laissé de ce qu'il a lu</span></li>
+        </ul>
+        <p class="verdict">gate: ALL GREEN</p>
+      </div>
+    </div>
+    <p class="where">Ce sont cinq des dix-sept promesses du premier agent, celui des mails du matin, et quatre des onze vérifications. Une promesse que la machine ne peut pas prouver est dite comme telle&nbsp;: elle se relit à la main.</p>
+  </section>
+
+  <section id="la-confiance">
+    <h2>La confiance, ça se vérifie</h2>
+    <div class="story">
+    <p class="body">Le deuxième jour, la vérification est passée au rouge. Notre propre agent venait de lire un fichier du serveur. Sa consigne le lui interdisait&nbsp;; l'outil, lui, le permettait par défaut.</p>
+    <p class="body">Nous n'avons pas réécrit la consigne. Nous lui avons retiré l'outil, et ajouté un essai&nbsp;: à chaque vérification, on lui fait tenter une lecture, et on s'assure qu'elle est refusée.</p>
+    <p class="body"><b>Une limite écrite dans une consigne est un souhait. Une limite écrite dans le script tient.</b> C'est comme ça que Lorisse est faite, et c'est ce que vous pouvez relire.</p>
     </div>
   </section>
 
@@ -141,7 +198,7 @@
 
   <section>
     <h2>Bientôt</h2>
-    <p class="body">Vos documents rangés tout seuls à leur arrivée, les gros fichiers gardés là où ils sont, et Lorisse sur votre téléphone.</p>
+    <p class="body">Les agents du matin chez vous, sur un serveur à votre nom. De petites applications faites à votre demande, chacune avec son contrat et sa vérification. Lorisse sur votre téléphone, à la voix. Et vos documents rangés tout seuls à leur arrivée.</p>
     <p class="body">Lorisse est gratuite sur votre machine. Ce qui se paie un jour, c'est notre temps&nbsp;: <a href="prix/">les prix</a>.</p>
   </section>
 
