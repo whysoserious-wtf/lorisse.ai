@@ -9,28 +9,7 @@
 <meta name="theme-color" content="#07111a">
 <link rel="stylesheet" href="../style.css">
 <style>
-  /* the hero with the eye on the right */
-  .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
-  .cb-eye.big { width: 220px; height: 220px; }
-  .big .cb-eye-off-in { inset: 2px; }
-  .big .cb-eye-pupil { box-shadow: inset 6px 6px 0 -2px var(--cb-eye-rim); }
-  @media (max-width: 820px) { .cb-eye.big { width: 150px; height: 150px; } }
-  @media (max-width: 640px) { .hero-row { gap: 16px; } .cb-eye.big { width: 92px; height: 92px; } .big .cb-eye-pupil { box-shadow: inset 3px 3px 0 -1px var(--cb-eye-rim); } }
-  /* the eye is alive: it follows the pointer, says a word underneath, and answers a click */
-  .stage { display: grid; justify-items: center; gap: 4px; width: 220px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
-  .stage .cb-eye:focus-visible { outline: 2px solid var(--cb-blue); outline-offset: 8px; }
-  .say { margin: 0; min-height: 1.5em; max-width: 220px; text-align: center; font-size: 16px; line-height: 1.35; color: var(--cb-ink-2); }
-  .say i { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--cb-ink-3); }
-  /* a wink closes the pupil only: the dark disc around it stays round */
-  .big .cb-eye-pupil { transition: translate .12s ease-out, scale .14s ease-in-out; }
-  .big.is-wink .cb-eye-pupil { scale: 1 .08; }
-  .big .cb-eye-q { transition: opacity .25s ease, background-color .25s ease; }
-  .cb-eye-q--3 { -webkit-mask: conic-gradient(from -45deg, transparent 0 180deg, #000 0 267deg, transparent 0); mask: conic-gradient(from -45deg, transparent 0 180deg, #000 0 267deg, transparent 0); }
-  .cb-eye-q--4 { -webkit-mask: conic-gradient(from -45deg, transparent 0 270deg, #000 0 357deg, transparent 0); mask: conic-gradient(from -45deg, transparent 0 270deg, #000 0 357deg, transparent 0); }
-  @keyframes eye-work { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-  @media (max-width: 820px) { .stage { width: 150px; } .say { max-width: 150px; font-size: 14px; } }
-  @media (max-width: 640px) { .stage { width: 96px; } .say { max-width: 96px; font-size: 12.5px; } }
-  @media (prefers-reduced-motion: reduce) { .big .cb-eye-pupil, .big .cb-eye-q { transition: none; } }
+  /* the big eye's styles (the hero row, the stage, her line) are in wide.css, shared with the other pages */
   /* the three doors */
   .doors { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .doors li { padding: 12px 16px; border-radius: var(--cb-radius-md); background: var(--cb-surface); box-shadow: var(--cb-shadow-card); color: var(--cb-ink-2); }
@@ -60,10 +39,6 @@
   .soon .tag { margin: 0; }
   .cta.off { opacity: .55; cursor: default; }
   .free { margin: 14px 0 0; color: var(--cb-ink-3); font-size: 15.5px; }
-  /* the eye comes down with the reader: when the top of the screen reaches the dark between her
-     upper quarter and her pupil, she stops there, cut by the edge, and stays; she goes back up with the page */
-  .cb-eye.big.is-stuck { position: fixed; z-index: 20; }
-  .say.is-stuck { position: fixed; z-index: 20; margin: 0; }
 </style>
 <link rel="stylesheet" href="wide.css">
 </head>
@@ -72,11 +47,10 @@
   <div class="wrap nav">
     <a class="brand" href="./"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span> lorisse.ai</a>
     <nav aria-label="Les pages">
-      <a href="#ce-qu-elle-fait">Ce que ça change</a>
-      <a href="#a-vous">À vous</a>
-      <a href="#ses-agents">Ses agents</a>
-      <a href="#construite">Comment elle est construite</a>
-      <a href="tutos/">Les tutoriels</a>
+      <a href="#ce-qu-elle-fait">Ce qu'elle fait</a>
+      <a href="tutos/">Tutoriels</a>
+      <a href="#installer">Installer</a>
+      <a href="prix/">Les prix</a>
     </nav>
   </div>
 </header>
@@ -107,11 +81,11 @@
     <h2>Ce que ça change pour vous</h2>
     <p class="body">Trois semaines après en avoir parlé, vous demandez&nbsp;: «&nbsp;qu'est-ce que je sais sur la chaudière&#8239;?&nbsp;» Elle retrouve le devis, le nom de l'artisan, la date du prochain entretien. <b>Vous n'avez plus à tout porter dans votre tête</b>, ni à chercher dans vos mails, vos notes et vos photos où vous aviez mis ça.</p>
     <ul class="checks cards">
-      <li><b>Elle retient ce qui compte.</b> Pas tout ce que vous dites&nbsp;: ce qui servira. Une date, une décision, un nom, un montant. Elle vous dit en une ligne ce qu'elle a gardé.</li>
-      <li><b>Elle retrouve quand vous demandez.</b> Avec vos mots à vous, sans chercher le bon dossier. Elle relit, et vous répond.</li>
+      <li><b><a href="tutos/#noter">Elle retient ce qui compte.</a></b> Pas tout ce que vous dites&nbsp;: ce qui servira. Une date, une décision, un nom, un montant. Elle vous dit en une ligne ce qu'elle a gardé.</li>
+      <li><b><a href="tutos/#noter">Elle retrouve quand vous demandez.</a></b> Avec vos mots à vous, sans chercher le bon dossier. Elle relit, et vous répond.</li>
       <li><b>Elle sait comment vous aimez travailler.</b> Ce que vous voulez, comment vous voulez que ce soit fait, ce qui vous agace&nbsp;: vous le dites une fois, elle s'en souvient la fois d'après.</li>
-      <li><b>Elle range vos papiers avec.</b> Le devis avec les travaux, la lettre avec le dossier. Vous retrouvez les deux ensemble.</li>
-      <li><b>Rien ne se perd.</b> Elle s'est trompée&#8239;? «&nbsp;Annule ça&nbsp;», et c'est défait. Ce qui n'est plus vrai est mis de côté, jamais effacé.</li>
+      <li><b><a href="tutos/#noter">Elle range vos papiers avec.</a></b> Le devis avec les travaux, la lettre avec le dossier. Vous retrouvez les deux ensemble.</li>
+      <li><b><a href="tutos/#vraie">Rien ne se perd.</a></b> Elle s'est trompée&#8239;? «&nbsp;Annule ça&nbsp;», et c'est défait. Ce qui n'est plus vrai est mis de côté, jamais effacé.</li>
       <li><b>Chacun la sienne.</b> Deux personnes d'une même maison ont chacune leur mémoire. Elles ne se mélangent jamais.</li>
     </ul>
   </section>
@@ -191,10 +165,9 @@
 
 <footer>
   <div class="wrap row">
-    <span>Le code&nbsp;: <a href="https://github.com/whysoserious-wtf/lorisse">github.com/whysoserious-wtf/lorisse</a></span>
-    <span>La façon de travailler derrière&nbsp;: <a href="https://whysoserious.wtf/fr/method/">whysoserious.wtf/fr/method/</a></span>
     <span><a href="nouveautes/">Les nouveautés</a></span>
     <span><a href="legal/">Mentions légales et vos données</a></span>
+    <span>Le code&nbsp;: <a href="https://github.com/whysoserious-wtf/lorisse">github.com/whysoserious-wtf/lorisse</a></span>
   </div>
 </footer>
 <script>

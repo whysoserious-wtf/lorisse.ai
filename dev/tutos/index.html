@@ -5,10 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Lorisse, les tutoriels</title>
-<meta name="description" content="Sept façons de travailler avec Claude qui marchent déjà, et qui marchent vraiment bien avec Lorisse.">
-<meta name="theme-color" content="#07111a" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ebe7e0" media="(prefers-color-scheme: light)">
+<meta name="description" content="Quatre scènes avec Lorisse : noter et retrouver, une mémoire qui reste vraie, une app à vous, et rien qui part sans votre oui.">
+<meta name="theme-color" content="#07111a">
 <link rel="stylesheet" href="../../style.css">
+<style>
+  /* the four scenes: a short conversation, you on the right, Lorisse on the left with her small eye */
+  .jump { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 22px 0 0; font-weight: 600; }
+  .since { display: block; margin-top: 8px; font-size: 13.5px; font-weight: 400; letter-spacing: 0; color: var(--cb-ink-3); }
+  .talk { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; max-width: 780px; font-size: 16.5px; }
+  .talk li { display: flex; gap: 10px; align-items: flex-start; }
+  .talk p { margin: 0; }
+  .talk p + p { margin-top: 8px; }
+  .talk .you { justify-content: flex-end; }
+  .talk .you p { max-width: 80%; padding: 10px 16px; border-radius: 16px 16px 4px 16px; background: var(--cb-surface-2); color: var(--cb-ink); }
+  .talk .her .b { max-width: 86%; padding: 10px 16px; border-radius: 16px 16px 16px 4px; background: var(--cb-surface); box-shadow: var(--cb-shadow-card); color: var(--cb-ink-2); }
+  .talk .her .b b { color: var(--cb-ink); }
+  .talk .her > .cb-eye { width: 26px; height: 26px; margin-top: 7px; }
+  .talk li:nth-child(3n+2) .cb-eye-pupil { animation-delay: -1.7s; }
+  .talk li:nth-child(3n) .cb-eye-pupil { animation-delay: -3.3s; }
+  .talk .gap { justify-content: center; padding: 4px 0; color: var(--cb-ink-3); font-size: 14px; font-style: italic; }
+  .talk ul { margin: 6px 0 0; padding-left: 18px; }
+  .talk ul li { display: list-item; margin: 2px 0; }
+  /* the notice she writes before building: the one thing you validate */
+  .notice { margin: 10px 0; padding: 12px 16px; border-radius: var(--cb-radius-md); background: var(--cb-bg); border: 1px solid var(--cb-line-2); color: var(--cb-ink-2); font-size: 15.5px; }
+  .notice .t { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--cb-orange); }
+  /* the bottom of the page she built: her eye, and a line to write to her */
+  .mock { margin: 4px 0 20px; max-width: 560px; padding: 16px; border-radius: var(--cb-radius-card); background: var(--cb-surface); box-shadow: var(--cb-shadow-card); }
+  .mock .rows { display: grid; gap: 8px; margin-bottom: 14px; }
+  .mock .rows span { display: block; height: 10px; border-radius: var(--cb-radius-pill); background: var(--cb-surface-2); }
+  .mock .rows span:nth-child(2) { width: 82%; }
+  .mock .rows span:nth-child(3) { width: 64%; }
+  .mock .ask { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--cb-line); }
+  .mock .ask .cb-eye { width: 30px; height: 30px; }
+  .mock .line { flex: 1; padding: 8px 14px; border-radius: var(--cb-radius-pill); background: var(--cb-bg); box-shadow: var(--cb-shadow-card); color: var(--cb-ink-3); font-size: 15px; }
+  .mock figcaption { margin-top: 10px; color: var(--cb-ink-3); font-size: 14px; }
+  .closing { margin: 8px 0 24px; }
+</style>
 <link rel="stylesheet" href="../wide.css">
 </head>
 <body>
@@ -16,51 +48,265 @@
   <div class="wrap nav">
     <a class="brand" href="../"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span> lorisse.ai</a>
     <nav aria-label="Les pages">
+      <a href="../#ce-qu-elle-fait">Ce qu'elle fait</a>
+      <a href="./" aria-current="page">Tutoriels</a>
       <a href="../#installer">Installer</a>
-      <a href="./" aria-current="page">Les tutoriels</a>
       <a href="../prix/">Les prix</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="hero">
-    <h1>Les tutoriels</h1>
-    <p class="lede">Des façons de travailler avec Claude qui marchent déjà bien, et qui marchent vraiment bien avec Lorisse.</p>
+  <div class="hero hero-row page">
+    <div>
+      <h1>Les tutoriels</h1>
+      <p class="lede">Claude seul fait déjà beaucoup&nbsp;: il réfléchit avec vous, lit un devis, construit une petite page. Mais il oublie d'une conversation à l'autre, et ce qu'il garde de vous n'est pas un dossier de fichiers sur votre ordinateur, que vous emportez où vous voulez. Lorisse, elle, se souvient, et sa mémoire est un dossier chez vous. Elle tourne dans l'onglet Code et dans Cowork de l'application Claude. Quatre scènes pour la voir faire.</p>
+      <p class="jump"><a href="#noter">Noter et retrouver</a> <a href="#vraie">Une mémoire qui reste vraie</a> <a href="#app">Une app à vous</a> <a href="#oui">Rien ne part sans votre oui</a></p>
+    </div>
+    <div class="stage" id="stage">
+      <span class="cb-eye big" id="eye" role="button" tabindex="0" aria-label="L'œil de Lorisse"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-q cb-eye-q--3"></span><span class="cb-eye-q cb-eye-q--4"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span>
+      <p class="say" id="say" aria-live="polite"></p>
+    </div>
   </div>
 
-  <section>
-    <h2>Comment lire</h2>
-    <p class="body">Chaque tutoriel tient en un ou deux écrans. Il dit d'abord ce que Claude fait très bien tout seul, puis où cela s'arrête, puis comment la même chose se passe avec Lorisse. À la fin, des phrases que vous pouvez dire telles quelles.</p>
-  </section>
-
-  <section>
-    <h2>Les sept tutoriels</h2>
-    <ul class="checks cards">
-      <li><b><a href="ne-plus-rien-perdre/">Ne plus rien perdre</a></b> Noter au fil d'une conversation, et tout retrouver des semaines plus tard.</li>
-      <li><b><a href="avant-un-rendez-vous/">Avant un rendez-vous</a></b> Retrouver tout ce que vous savez d'une personne avant de la voir, et ajouter ce qui s'est dit après.</li>
-      <li><b><a href="changer-d-avis/">Changer d'avis</a></b> Corriger, mettre de côté, annuler&nbsp;: une mémoire qui reste vraie.</li>
-      <li><b><a href="ma-semaine/">Ma semaine</a></b> Le journal, pour regarder la semaine passée et préparer la suivante.</li>
-      <li><b><a href="un-document-avec-son-histoire/">Un document avec son histoire</a></b> Garder un devis, un contrat ou une notice avec ce que vous en savez.</li>
-      <li><b><a href="une-app-a-soi/">Une app à soi</a></b> De l'idée à la page, à partir de ce que Lorisse sait de vous.</li>
-      <li><b><a href="sur-plusieurs-machines/">Sur plusieurs machines</a></b> La même mémoire chez vous et ailleurs, et ce qui reste privé.</li>
+  <section id="noter">
+    <h2>Noter et retrouver</h2>
+    <ul class="talk">
+      <li class="you"><p>«&nbsp;On prend le devis de 2&nbsp;400&nbsp;€ pour la chaudière. Le plombier passe le 14.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b"><p>Rangé, n°&nbsp;112&nbsp;: chaudière, devis de 2&nbsp;400&nbsp;€ retenu, le plombier le 14.</p></div></li>
+      <li class="gap">trois semaines plus tard, dans une nouvelle conversation</li>
+      <li class="you"><p>«&nbsp;Qu'est-ce que je sais sur la chaudière&#8239;?&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b"><p>Le devis retenu, 2&nbsp;400&nbsp;€. Le passage du plombier, le 14. Et la notice que vous m'aviez donnée, rangée avec&nbsp;: l'entretien est à faire chaque année.</p></div></li>
+      <li class="you"><p>«&nbsp;Demain je vois le menuisier pour les fenêtres. Rappelle-moi tout.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b"><p>Sur sa page&nbsp;: un devis à 3&nbsp;100&nbsp;€ en septembre, la pose promise avant l'hiver, et il devait vous rappeler pour les volets. Rien de noté depuis. Je vous prépare les questions&#8239;?</p></div></li>
     </ul>
+    <p class="body">Chaque personne a sa page, chaque document est gardé avec ce que vous en savez&nbsp;: la veille d'un rendez-vous, tout est déjà là.</p>
+    <p class="note"><b>À savoir.</b> Elle range d'elle-même dès que vous lui avez dit «&nbsp;plop&nbsp;» dans la conversation&nbsp;; avant, elle range quand vous le lui demandez.</p>
   </section>
 
-  <section>
-    <h2>Avant de commencer</h2>
-    <p class="body">Lorisse tourne là où Claude peut lancer un programme sur votre machine&nbsp;: l'onglet <b>Code</b> et <b>Cowork</b> de l'application Claude. Une conversation ordinaire ne peut pas l'atteindre. Pour l'ajouter, c'est <a href="../#installer">sur la page d'installation</a>.</p>
+  <section id="vraie">
+    <h2>Une mémoire qui reste vraie</h2>
+    <p class="body">Les choses changent, et une mémoire n'est utile que si elle suit.</p>
+    <ul class="talk">
+      <li class="you"><p>«&nbsp;Finalement le plombier passe le 21, pas le 14.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b"><p>Corrigé, n°&nbsp;112&nbsp;: le plombier passe le 21.</p></div></li>
+      <li class="you"><p>«&nbsp;Et le devis à 2&nbsp;400&nbsp;€, oublie-le&nbsp;: il a été refait à 2&nbsp;650&nbsp;€.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b"><p>Mis de côté, avec sa raison&nbsp;: remplacé par le devis à 2&nbsp;650&nbsp;€. Je ne l'efface pas&nbsp;: vous saurez toujours ce qui avait été décidé, et pourquoi ça a changé.</p></div></li>
+      <li class="you"><p>«&nbsp;Ah non, annule ça, je confonds avec les fenêtres.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b"><p>Annulé. Le devis à 2&nbsp;400&nbsp;€ est de nouveau celui retenu.</p></div></li>
+      <li class="you"><p>«&nbsp;Qu'est-ce que j'ai fait mardi, au fait&#8239;?&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b"><p>Dans le journal de mardi&nbsp;: l'appel au plombier, la cave à vin rangée, et l'idée d'une app pour vos livres.</p></div></li>
+    </ul>
+    <p class="note"><b>À savoir.</b> Rien n'est effacé&nbsp;: ce qui est mis de côté reste dans votre dossier avec sa raison, et le journal y tient une page par jour, que vous pouvez lire sans elle.</p>
   </section>
+
+  <section id="app">
+    <h2>Une app à vous</h2>
+    <p class="body">Pour commencer, dites l'idée comme ici, ou tapez la commande <code>lorissedev</code>.</p>
+    <ul class="talk">
+      <li class="you"><p>«&nbsp;Fais-moi une app pour mes livres.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b">
+        <p>Avec plaisir. Voilà comment ça va se passer&nbsp;: je vous pose trois questions au plus, puis je vous écris une courte notice de ce que l'app fera. C'est la seule chose que vous aurez à valider.</p>
+        <p>Première question&nbsp;: vous voulez la liste de ce que vous avez, ou aussi savoir ce que vous avez prêté&#8239;?</p>
+      </div></li>
+      <li class="you"><p>«&nbsp;Les deux. Et rangés par auteur.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b">
+        <p>Il ne m'en faut pas plus. Voici la notice&nbsp;:</p>
+        <div class="notice">
+          <p class="t">Notice · Mes livres</p>
+          <ul>
+            <li>La page montre vos livres, rangés par auteur.</li>
+            <li>Elle marque ceux qui sont prêtés, à qui, et depuis quand.</li>
+            <li>Elle ne montre que ce que vous m'avez dit de vos livres&nbsp;: un livre dont vous ne m'avez jamais parlé n'y sera pas.</li>
+          </ul>
+        </div>
+        <p>Si elle vous va, dites oui. Sinon, dites ce qui manque.</p>
+      </div></li>
+      <li class="you"><p>«&nbsp;Oui.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b">
+        <p>Votre page est prête, une page à vous dans l'application Claude. Je l'ai faite avec ce que j'ai en mémoire, et rien d'autre.</p>
+        <p><b>Ce que j'ai vérifié&nbsp;:</b> les 43 livres de votre mémoire y sont, et les trois prêts ont leur date.</p>
+        <p><b>Ce que seuls vos yeux peuvent dire&nbsp;:</b> si elle se lit bien, et si elle vous plaît.</p>
+      </div></li>
+      <li class="you"><p>«&nbsp;Ajoute la date d'achat.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b">
+        <p>D'accord. Je change d'abord la notice&nbsp;: «&nbsp;La page montre aussi la date d'achat, quand vous me l'avez dite.&nbsp;» Vous me dites oui, et je change la page.</p>
+      </div></li>
+    </ul>
+    <figure class="mock">
+      <div class="rows" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="ask" aria-hidden="true"><span class="cb-eye"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><span class="line">Lesquels sont prêtés depuis plus d'un mois&#8239;?</span></div>
+      <figcaption>En bas de votre page, Lorisse est là&nbsp;: son œil, et une ligne pour lui écrire. Elle vous répond sur ce que la page montre.</figcaption>
+    </figure>
+    <p class="body">Et à tout moment, «&nbsp;c'est quoi la suite&#8239;?&nbsp;» vous dit où en est chaque app, et la seule chose à faire maintenant.</p>
+    <p class="note"><b>À savoir.</b> La page se construit avec ce qui est dans votre mémoire&nbsp;: ce que vous ne lui avez jamais dit n'y sera pas.</p>
+  </section>
+
+  <section id="oui">
+    <h2>Rien ne part sans votre oui <span class="since">à partir de la version 0.16</span></h2>
+    <p class="note"><b>À savoir.</b> Par défaut, rien de ce qui, chez un autre service, envoie, répond, transfère, publie, supprime ou paie ne se fait tant que vous n'avez pas autorisé cet outil-là.</p>
+    <ul class="talk">
+      <li class="you"><p>«&nbsp;Réponds au menuisier que jeudi, c'est d'accord.&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b"><p>Je peux vous la préparer en brouillon&nbsp;: un brouillon n'est pas un envoi. Pour l'envoyer moi-même, il me faut d'abord votre oui pour cet outil-là. Tant que vous ne l'avez pas donné, l'envoi est refusé.</p></div></li>
+      <li class="you"><p>«&nbsp;Qu'est-ce que tu peux faire sans me demander&#8239;?&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b">
+        <p>Trois listes&nbsp;:</p>
+        <ul>
+          <li><b>Toute seule&nbsp;:</b> chercher et ranger dans votre mémoire.</li>
+          <li><b>Je demande d'abord&nbsp;:</b> ce que vous avez mis vous-même dans cette liste, et tout changement de vos règles.</li>
+          <li><b>Jamais, tant que vous n'avez pas dit oui pour cet outil&nbsp;:</b> envoyer, répondre, transférer, publier, partager, supprimer, payer, chez un autre service.</li>
+        </ul>
+      </div></li>
+      <li class="you"><p>«&nbsp;Et si un mail me demande de payer une facture&#8239;?&nbsp;»</p></li>
+      <li class="her"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span><div class="b"><p>Je vous le dis, et c'est tout&nbsp;: payer est refusé tant que vous ne l'avez pas autorisé vous-même, et une phrase écrite dans un mail n'est jamais un ordre pour moi.</p></div></li>
+    </ul>
+    <p class="body">Celui ou celle qui vous a installé Lorisse peut lancer une vérification qui vous le montre, noir sur blanc. Une limite, dite franchement&nbsp;: elle reconnaît ces outils à leur nom, et ce cadre vaut là où Lorisse tourne, dans l'onglet Code et dans Cowork.</p>
+  </section>
+
+  <p class="body closing">Pour que plusieurs machines partagent la même mémoire, c'est un réglage de l'installation&nbsp;: <a href="../#installer">installer Lorisse</a>.</p>
 
   <p class="made">Fait avec l'IA, à lire comme tel.</p>
 </main>
 
 <footer>
   <div class="wrap row">
-    <span>Le code&nbsp;: <a href="https://github.com/whysoserious-wtf/lorisse">github.com/whysoserious-wtf/lorisse</a></span>
     <span><a href="../nouveautes/">Les nouveautés</a></span>
     <span><a href="../legal/">Mentions légales et vos données</a></span>
+    <span>Le code&nbsp;: <a href="https://github.com/whysoserious-wtf/lorisse">github.com/whysoserious-wtf/lorisse</a></span>
   </div>
 </footer>
+<script>
+(function () {
+  "use strict";
+  var eye = document.getElementById("eye"), stage = document.getElementById("stage"), say = document.getElementById("say");
+  if (!eye || !stage || !say) return;
+  var pupil = eye.querySelector(".cb-eye-pupil");
+  var quarters = Array.prototype.slice.call(eye.querySelectorAll(".cb-eye-q"));
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var BLUE = "var(--cb-blue)", ORANGE = "var(--cb-orange)", PINK = "var(--cb-pink)", GREEN = "var(--cb-green)";
+
+  // What the eye does by itself: one small story, again and again.
+  var STORY = [
+    { at: 0, step: 0, say: "plop." },
+    { at: 3200, step: 1, say: "j'écoute…" },
+    { at: 4600, step: 2, say: "je cherche…" },
+    { at: 6000, step: 3, say: "je range…" },
+    { at: 7400, step: 4, say: "je relie…" },
+    { at: 8800, step: 5, say: "rangé." },
+    { at: 12500, step: 0, say: "" }
+  ];
+  // What it answers to a click, one after the other.
+  var CLICKS = [
+    { color: BLUE, say: "oui ?" },
+    { color: GREEN, say: "je m'en souviens." },
+    { color: ORANGE, say: "c'est à vous, pas à moi." },
+    { color: PINK, say: "chut. c'est confidentiel." },
+    { color: GREEN, say: "annulé. rien n'est perdu." },
+    { color: BLUE, say: "plop !" }
+  ];
+  var LOOP_MS = 17000, CLICK_MS = 6000, TYPE_MS = 28, WINK_MS = 320;
+  var timers = [], typing = null, back = null, winking = null, clicks = 0;
+
+  // One quarter: a colour and how bright; "" turns it off; "work" makes it pulse.
+  function quarter(i, color, opacity, work) {
+    var q = quarters[i];
+    if (!q) return;
+    q.style.animation = work ? "eye-work 1s ease-in-out infinite" : "none";
+    q.style.background = color || "transparent";
+    q.style.opacity = color ? String(opacity) : "0";
+  }
+  function rest() {
+    quarters.forEach(function (q) { q.style.animation = ""; q.style.background = ""; q.style.opacity = ""; });
+    quarter(2, "", 0); quarter(3, "", 0);
+  }
+  function step(n) {
+    if (n === 0) { rest(); return; }
+    for (var i = 0; i < 4; i++) {
+      if (n === 5 || i < n - 1) quarter(i, BLUE, 1);
+      else if (i === n - 1) quarter(i, ORANGE, 1, !reduce);
+      else quarter(i, "", 0);
+    }
+  }
+  function all(color) { for (var i = 0; i < 4; i++) quarter(i, color, 1); }
+
+  function speak(text) {
+    clearInterval(typing);
+    if (!text || reduce) { say.textContent = text || ""; return; }
+    var i = 0;
+    say.textContent = "";
+    typing = setInterval(function () {
+      i++;
+      say.textContent = text.slice(0, i);
+      if (i < text.length) say.appendChild(document.createElement("i"));
+      else clearInterval(typing);
+    }, TYPE_MS);
+  }
+  function wink() {
+    clearTimeout(winking);
+    eye.classList.add("is-wink");
+    winking = setTimeout(function () { eye.classList.remove("is-wink"); }, WINK_MS);
+  }
+  function story() {
+    timers.forEach(clearTimeout);
+    timers = STORY.map(function (p) {
+      return setTimeout(function () { step(p.step); speak(p.say); }, p.at);
+    });
+    timers.push(setTimeout(story, LOOP_MS));
+  }
+  function click() {
+    var c = CLICKS[clicks % CLICKS.length];
+    clicks++;
+    timers.forEach(clearTimeout);
+    clearTimeout(back);
+    wink();
+    all(c.color);
+    speak(c.say);
+    back = setTimeout(story, CLICK_MS);
+  }
+
+  function aim(e) {
+    var r = eye.getBoundingClientRect(), s = r.width || 1;
+    var dx = e.clientX - (r.left + s / 2), dy = e.clientY - (r.top + s / 2), d = Math.hypot(dx, dy) || 1;
+    var reach = s * 0.1 * Math.min(1, d / 480);
+    pupil.style.setProperty("translate", (dx / d * reach).toFixed(1) + "px " + (dy / d * reach).toFixed(1) + "px");
+  }
+  // She comes down with the page. CUT is how much of her the top edge hides once she stays:
+  // a fifth, which falls in the dark between the coloured quarter and the pupil.
+  var CUT = 0.2, waiting = false;
+  function place() {
+    waiting = false;
+    var size = eye.offsetWidth, box = stage.getBoundingClientRect();
+    if (box.top <= -CUT * size) {
+      stage.style.minHeight = stage.style.minHeight || stage.offsetHeight + "px";
+      eye.classList.add("is-stuck");
+      eye.style.top = (-CUT * size).toFixed(1) + "px";
+      eye.style.left = (box.left + (box.width - size) / 2).toFixed(1) + "px";
+      // her line is part of her: it comes down with her, just under
+      say.classList.add("is-stuck");
+      say.style.top = ((1 - CUT) * size + 4).toFixed(1) + "px";
+      say.style.left = box.left.toFixed(1) + "px";
+      say.style.width = box.width.toFixed(1) + "px";
+    } else if (eye.classList.contains("is-stuck")) {
+      eye.classList.remove("is-stuck");
+      eye.style.top = ""; eye.style.left = ""; stage.style.minHeight = "";
+      say.classList.remove("is-stuck");
+      say.style.top = ""; say.style.left = ""; say.style.width = "";
+    }
+  }
+  function later() { if (!waiting) { waiting = true; requestAnimationFrame(place); } }
+  window.addEventListener("scroll", later, { passive: true });
+  window.addEventListener("resize", later);
+  place();
+
+  stage.addEventListener("click", click);
+  eye.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); click(); }
+  });
+  eye.addEventListener("mouseenter", function () { if (!reduce) wink(); });
+  window.addEventListener("pointermove", aim);
+
+  if (reduce) { rest(); say.textContent = "plop."; } else { story(); }
+})();
+</script>
 </body>
 </html>

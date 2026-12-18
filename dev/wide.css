@@ -1,6 +1,36 @@
-/* lorisse.ai on a wide screen: the page takes its room. Loaded after style.css by the pages
-   under /dev/; under 1100 px nothing here applies, so a phone and a tablet read as before.
+/* lorisse.ai under /dev/: loaded after style.css by every page there.
+   First the big eye, on every screen (it was inline in the home until 2026-12-18), so any page
+   can show her large; then the wide screen, where the page takes its room: under 1100 px
+   nothing of that second part applies, so a phone and a tablet read as before.
    No colour here: every one is a token of style.css. */
+
+/* the hero with the eye on the right */
+.hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
+.cb-eye.big { width: 220px; height: 220px; }
+.big .cb-eye-off-in { inset: 2px; }
+.big .cb-eye-pupil { box-shadow: inset 6px 6px 0 -2px var(--cb-eye-rim); }
+@media (max-width: 820px) { .cb-eye.big { width: 150px; height: 150px; } }
+@media (max-width: 640px) { .hero-row { gap: 16px; } .cb-eye.big { width: 92px; height: 92px; } .big .cb-eye-pupil { box-shadow: inset 3px 3px 0 -1px var(--cb-eye-rim); } }
+/* the eye is alive: it follows the pointer, says a word underneath, and answers a click */
+.stage { display: grid; justify-items: center; gap: 4px; width: 220px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.stage .cb-eye:focus-visible { outline: 2px solid var(--cb-blue); outline-offset: 8px; }
+.say { margin: 0; min-height: 1.5em; max-width: 220px; text-align: center; font-size: 16px; line-height: 1.35; color: var(--cb-ink-2); }
+.say i { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--cb-ink-3); }
+/* a wink closes the pupil only: the dark disc around it stays round */
+.big .cb-eye-pupil { transition: translate .12s ease-out, scale .14s ease-in-out; }
+.big.is-wink .cb-eye-pupil { scale: 1 .08; }
+.big .cb-eye-q { transition: opacity .25s ease, background-color .25s ease; }
+.cb-eye-q--3 { -webkit-mask: conic-gradient(from -45deg, transparent 0 180deg, #000 0 267deg, transparent 0); mask: conic-gradient(from -45deg, transparent 0 180deg, #000 0 267deg, transparent 0); }
+.cb-eye-q--4 { -webkit-mask: conic-gradient(from -45deg, transparent 0 270deg, #000 0 357deg, transparent 0); mask: conic-gradient(from -45deg, transparent 0 270deg, #000 0 357deg, transparent 0); }
+@keyframes eye-work { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (max-width: 820px) { .stage { width: 150px; } .say { max-width: 150px; font-size: 14px; } }
+@media (max-width: 640px) { .stage { width: 96px; } .say { max-width: 96px; font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { .big .cb-eye-pupil, .big .cb-eye-q { transition: none; } }
+/* the eye comes down with the reader: when the top of the screen reaches the dark between her
+   upper quarter and her pupil, she stops there, cut by the edge, and stays; she goes back up with the page */
+.cb-eye.big.is-stuck { position: fixed; z-index: 20; }
+.say.is-stuck { position: fixed; z-index: 20; margin: 0; }
+
 @media (min-width: 1100px) {
   .wrap { max-width: min(1560px, 92vw); padding: 0 48px; }
 
@@ -18,8 +48,8 @@
   .cta { padding: 18px 34px; font-size: 19px; }
   /* a page that is not the home: its title a size down, its opening line longer */
   .hero:not(.hero-row) { padding: 96px 0 72px; }
-  .hero:not(.hero-row) h1 { font-size: clamp(56px, 5vw, 84px); }
-  .hero:not(.hero-row) .lede { font-size: 26px; max-width: 46ch; margin-bottom: 0; }
+  .hero:not(.hero-row) h1, .hero.page h1 { font-size: clamp(56px, 5vw, 84px); }
+  .hero:not(.hero-row) .lede, .hero.page .lede { font-size: 26px; max-width: 46ch; margin-bottom: 0; }
   .cb-eye.big { width: 360px; height: 360px; }
   .big .cb-eye-off-in { inset: 3px; }
   .big .cb-eye-pupil { box-shadow: inset 10px 10px 0 -3px var(--cb-eye-rim); }
