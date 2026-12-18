@@ -23,7 +23,7 @@
   .cb-eye.big { width: 360px; height: 360px; }
   .big .cb-eye-off-in { inset: 3px; }
   .big .cb-eye-pupil { box-shadow: inset 10px 10px 0 -3px var(--cb-eye-rim); }
-  .stage { width: 360px; gap: 18px; }
+  .stage { width: 360px; gap: 8px; }
   .say { max-width: 360px; min-height: 1.5em; font-size: 21px; }
 
   /* a section with a title: the title on the left, what it says on the right */
