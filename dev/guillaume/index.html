@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lorisse, bonjour Guillaume</title>
+<meta name="description" content="Une page pour un bêta-testeur : installer Lorisse sur un Mac, puis la formation.">
+<meta name="theme-color" content="#07111a">
+<link rel="stylesheet" href="../../style.css">
+<style>
+  .steps { margin: 0 0 20px; padding-left: 22px; max-width: 780px; font-size: 16.5px; }
+  .steps li { margin: 0 0 14px; }
+  .steps li p { margin: 4px 0 0; color: var(--cb-ink-2); }
+  pre.cmd { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--cb-radius-md); background: var(--cb-bg); border: 1px solid var(--cb-line-2); overflow-x: auto; font-size: 15px; }
+  .todo { color: var(--cb-ink-3); font-style: italic; }
+</style>
+<link rel="stylesheet" href="../wide.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../"><span class="cb-eye" aria-hidden="true"><span class="cb-eye-off"></span><span class="cb-eye-off-in"></span><span class="cb-eye-q cb-eye-q--1"></span><span class="cb-eye-q cb-eye-q--2"></span><span class="cb-eye-core"><span class="cb-eye-pupil"><span class="cb-eye-inner"></span></span></span></span> lorisse.ai</a>
+    <nav aria-label="Les pages">
+      <a href="../#ce-qu-elle-fait">Ce qu'elle fait</a>
+      <a href="../tutos/">Tutoriels</a>
+      <a href="./" aria-current="page">Votre page</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero page">
+    <h1>Bonjour Guillaume</h1>
+    <p class="lede">Merci d'essayer Lorisse. Cette page est à vous&nbsp;: elle dit quoi faire pour l'installer sur votre Mac, et c'est ici que viendra la formation de cet après-midi.</p>
+  </div>
+
+  <section id="lire">
+    <h2>Avant tout&nbsp;: lire, et poser des questions</h2>
+    <p class="body">Lorisse est en essai. Le bouton «&nbsp;Installer&nbsp;» du site dit encore «&nbsp;Bientôt&nbsp;» un peu plus bas&nbsp;: il ne mène nulle part pour l'instant. Rien ne se fait en un clic sans lire&nbsp;: lisez chaque étape jusqu'au bout, et dès qu'une chose n'est pas claire, notez-la et posez la question. Vos questions sont exactement ce qu'on cherche.</p>
+  </section>
+
+  <section id="installer">
+    <h2>Installer Lorisse sur votre Mac</h2>
+    <ol class="steps">
+      <li><b>L'application Claude.</b>
+        <p>Téléchargez-la sur <a href="https://claude.ai/download">claude.ai/download</a> et connectez-vous. Lorisse tourne dans l'onglet <b>Code</b> (et dans Cowork)&nbsp;; un chat ordinaire ne la lance pas. L'onglet Code demande un abonnement payant.</p></li>
+      <li><b>Git, conseillé.</b>
+        <p>Il garde l'historique de votre mémoire, pour pouvoir tout annuler. Ouvrez le Terminal et tapez&nbsp;:</p>
+        <pre class="cmd">xcode-select --install</pre>
+        <p>S'il répond que c'est déjà installé, c'est bon.</p></li>
+      <li><b>Ajouter Lorisse.</b>
+        <p>Dans l'onglet Code, tapez ces deux lignes, l'une après l'autre&nbsp;:</p>
+        <pre class="cmd">/plugin marketplace add whysoserious-wtf/lorisse
+/plugin install lorisse@lorisse</pre>
+        <p>Si l'application ne les accepte pas, on le fera ensemble cet après-midi.</p></li>
+      <li><b>Fermer l'application et la rouvrir.</b></li>
+      <li><b>Dire bonjour.</b>
+        <p>Ouvrez une nouvelle conversation dans l'onglet Code et écrivez&nbsp;:</p>
+        <pre class="cmd">plop</pre>
+        <p>Elle vous propose de créer votre mémoire&nbsp;: un dossier «&nbsp;Lorisse&nbsp;» dans votre dossier personnel. Votre prénom suffit pour commencer. Ensuite, parlez-lui de vous, simplement.</p></li>
+    </ol>
+    <p class="note"><b>Si ça bloque.</b> Ne forcez pas&nbsp;: notez le message exact, ou faites une capture d'écran, et gardez-le pour cet après-midi.</p>
+  </section>
+
+  <section id="formation">
+    <h2>La formation</h2>
+    <p class="body">Cet après-midi, la partie locale de Lorisse, celle qui tourne sur votre Mac&nbsp;: ce qu'elle fait bien, et ses limites.</p>
+    <p class="todo">À venir ici, après la séance.</p>
+  </section>
+
+  <section id="lire-plus">
+    <h2>Pour aller plus loin</h2>
+    <ul class="body">
+      <li><a href="../tutos/">Les tutoriels</a>&nbsp;: quatre scènes pour la voir faire.</li>
+      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/CONTRACT.md">Le contrat</a>&nbsp;: ce que Lorisse promet.</li>
+      <li><a href="https://github.com/whysoserious-wtf/lorisse">Le code</a>, public.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fait par why so serious, avec l'IA, à lire comme tel. Une page d'essai&nbsp;: rien ici n'est garanti.</p>
+  </div>
+</footer>
+</body>
+</html>
