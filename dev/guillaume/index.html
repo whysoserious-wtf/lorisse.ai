@@ -12,6 +12,7 @@
   .steps li p { margin: 6px 0 0; }
   /* a small list inside a step: plain numbers, not the step cards */
   .steps li ol { list-style: decimal; margin: 6px 0 0; padding-left: 22px; }
+  .steps li ul { list-style: disc; margin: 6px 0 0; padding-left: 22px; }
   .steps li li { display: list-item; padding: 0; margin: 4px 0; background: none; box-shadow: none; border-radius: 0; counter-increment: none; font-size: inherit; }
   .steps li li::before { content: none; display: none; }
   pre.cmd { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--cb-radius-md); background: var(--cb-bg); border: 1px solid var(--cb-line-2); overflow-x: auto; font-size: 15px; }
@@ -74,24 +75,25 @@
       <li><div><b>Dire bonjour.</b>
         <p>Ouvrez une nouvelle conversation dans l'onglet Code et écrivez&nbsp;:</p>
         <pre class="cmd">plop</pre>
-        <p>Elle vous propose de créer votre mémoire&nbsp;: un dossier «&nbsp;Lorisse&nbsp;» dans votre dossier personnel. Votre prénom suffit pour commencer. Ensuite, parlez-lui de vous, simplement.</p></div></li>
+        <p><b>La première fois.</b> Elle vous propose de créer votre mémoire&nbsp;: un dossier «&nbsp;Lorisse&nbsp;» dans votre dossier personnel. Dites oui, donnez votre prénom&nbsp;: ça suffit pour commencer. Ensuite, elle vous pose quelques questions ouvertes (qui vous êtes, ce qui remplit vos journées, ce que vous ne voudriez pas perdre). Répondez comme à quelqu'un, pas comme à un formulaire&nbsp;: elle range d'elle-même et crée ses tiroirs (travail, maison, famille…) d'après ce que vous dites.</p>
+        <p><b>Si vous utilisiez déjà ChatGPT ou un autre assistant</b>, elle vous donne un texte à lui copier. Il vous répond avec ce qu'il sait de vous&nbsp;; collez sa réponse dans la conversation après «&nbsp;Import this:&nbsp;», et elle le range.</p>
+        <p><b>Ensuite, à chaque conversation</b>, commencez par «&nbsp;plop&nbsp;»&nbsp;: elle se rappelle qui vous êtes et ce qui a été rangé en dernier. Puis parlez normalement&nbsp;:</p>
+        <ul>
+          <li><b>Dire une chose</b>&nbsp;: «&nbsp;Le garage m'a fait un devis à 480&nbsp;€ pour les freins.&nbsp;» Elle la range et vous le dit en une ligne, avec son numéro.</li>
+          <li><b>Demander</b>&nbsp;: «&nbsp;Qu'est-ce que je sais sur la voiture&#8239;?&nbsp;» Elle cherche et vous répond.</li>
+          <li><b>Corriger</b>&nbsp;: «&nbsp;Finalement c'est 520&nbsp;€.&nbsp;» Elle corrige au lieu d'ajouter un doublon.</li>
+          <li><b>Revenir en arrière</b>&nbsp;: «&nbsp;Annule ça.&nbsp;» C'est défait.</li>
+          <li><b>Garder un document</b>&nbsp;: donnez-lui un PDF ou une photo avec ce qu'il concerne&nbsp;; elle le range avec.</li>
+        </ul>
+        <p>Vous n'avez pas à lui dicter quoi garder, ni où&nbsp;: c'est son travail. Et tout ce qu'elle range est dans le dossier «&nbsp;Lorisse&nbsp;», en petits fichiers texte que vous pouvez ouvrir vous-même dans le Finder.</p></div></li>
     </ol>
     <p class="note"><b>Si ça bloque.</b> Ne forcez pas&nbsp;: notez le message exact, ou faites une capture d'écran, et gardez-le pour cet après-midi.</p>
   </section>
 
   <section id="formation">
     <h2>La formation</h2>
-    <p class="body">Cet après-midi, la partie locale de Lorisse, celle qui tourne sur votre Mac&nbsp;: ce qu'elle fait bien, et ses limites.</p>
+    <p class="body">Cet après-midi, la partie locale de Lorisse, celle qui tourne sur votre Mac&nbsp;: ce qu'elle fait bien, et ses limites. Et Lorisse dev&nbsp;: lui faire construire une petite app à vous (vos livres, vos clients, vos plantes…), à partir de ce qu'elle sait, sans écrire une ligne de code.</p>
     <p class="todo">À venir ici, après la séance.</p>
-  </section>
-
-  <section id="lire-plus">
-    <h2>Pour aller plus loin</h2>
-    <ul class="body">
-      <li><a href="../tutos/">Les tutoriels</a>&nbsp;: quatre scènes pour la voir faire.</li>
-      <li><a href="https://github.com/whysoserious-wtf/lorisse/blob/main/CONTRACT.md">Le contrat</a>&nbsp;: ce que Lorisse promet.</li>
-      <li><a href="https://github.com/whysoserious-wtf/lorisse">Le code</a>, public.</li>
-    </ul>
   </section>
 </main>
 
