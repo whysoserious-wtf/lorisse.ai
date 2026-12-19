@@ -56,15 +56,21 @@
         <p><b>Ce qui se passe.</b> Le Mac propose d'installer les «&nbsp;outils de ligne de commande&nbsp;» d'Apple, dont Git fait partie. Cliquez sur <b>Installer</b>, acceptez la licence, et attendez quelques minutes que le téléchargement finisse.</p>
         <p>Si le Terminal répond que les outils sont déjà installés, Git est déjà là&nbsp;: passez à la suite. Pour vérifier, tapez <code>git --version</code>&nbsp;: un numéro de version doit s'afficher.</p></div></li>
       <li><div><b>Ajouter Lorisse.</b>
-        <p>Tout se fait à la souris, dans l'application Claude. Les menus sont en anglais&nbsp;; on les écrit ici comme vous les verrez.</p>
-        <p><b>D'abord, dire à Claude où trouver Lorisse.</b> Lorisse n'est pas dans la boutique d'Anthropic&nbsp;: elle est rangée sur GitHub, dans le dépôt de why so serious. On ajoute donc ce dépôt comme une source de plugins (Claude appelle ça une «&nbsp;marketplace&nbsp;»).</p>
+        <p>Lorisse n'est pas dans la boutique d'Anthropic&nbsp;: elle est rangée sur GitHub, dans le dépôt de why so serious. On dit donc d'abord à Claude d'ajouter ce dépôt comme une source de plugins (Claude appelle ça une «&nbsp;marketplace&nbsp;»), puis on installe Lorisse depuis cette source.</p>
+        <p><b>Essayez d'abord avec deux commandes.</b> Dans l'onglet <b>Code</b>, ouvrez une nouvelle conversation, collez cette ligne et appuyez sur Entrée&nbsp;:</p>
+        <pre class="cmd">/plugin marketplace add whysoserious-wtf/lorisse</pre>
+        <p>Puis celle-ci, et Entrée&nbsp;:</p>
+        <pre class="cmd">/plugin install lorisse@lorisse</pre>
+        <p>S'il vous demande pour qui l'installer, choisissez votre compte (<b>user</b>). Si ça a marché, passez à l'étape suivante.</p>
+        <p><b>Si les commandes ne passent pas, faites-le à la souris.</b> Les menus sont en anglais&nbsp;; on les écrit ici comme vous les verrez.</p>
+        <p>D'abord, ajouter la source&nbsp;:</p>
         <ol>
           <li>Dans la barre de gauche, cliquez sur <b>Customize</b>, puis sur l'onglet <b>Plugins</b>.</li>
           <li>Cliquez sur <b>Add</b>, puis sur <b>Add marketplace</b>.</li>
           <li>Choisissez <b>Add from a repository</b>.</li>
           <li>Dans le champ, copiez-collez&nbsp;:<pre class="cmd">whysoserious-wtf/lorisse</pre>et validez.</li>
         </ol>
-        <p><b>Ensuite, installer Lorisse.</b></p>
+        <p>Ensuite, installer Lorisse&nbsp;:</p>
         <ol>
           <li>Toujours dans <b>Plugins</b>, ouvrez l'onglet <b>Discover</b>.</li>
           <li>Cliquez sur <b>Lorisse</b>, puis sur <b>Add</b>. S'il vous demande pour qui, choisissez votre compte (<b>user</b>), pas un seul projet.</li>
