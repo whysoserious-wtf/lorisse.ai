@@ -9,9 +9,7 @@
 <meta name="theme-color" content="#07111a">
 <link rel="stylesheet" href="../../style.css">
 <style>
-  .steps { margin: 0 0 20px; padding-left: 22px; max-width: 780px; font-size: 16.5px; }
-  .steps li { margin: 0 0 14px; }
-  .steps li p { margin: 4px 0 0; color: var(--cb-ink-2); }
+  .steps li p { margin: 6px 0 0; }
   pre.cmd { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--cb-radius-md); background: var(--cb-bg); border: 1px solid var(--cb-line-2); overflow-x: auto; font-size: 15px; }
   .todo { color: var(--cb-ink-3); font-style: italic; }
 </style>
@@ -43,22 +41,22 @@
   <section id="installer">
     <h2>Installer Lorisse sur votre Mac</h2>
     <ol class="steps">
-      <li><b>L'application Claude.</b>
-        <p>Téléchargez-la sur <a href="https://claude.ai/download">claude.ai/download</a> et connectez-vous. Lorisse tourne dans l'onglet <b>Code</b> (et dans Cowork)&nbsp;; un chat ordinaire ne la lance pas. L'onglet Code demande un abonnement payant.</p></li>
-      <li><b>Git, conseillé.</b>
+      <li><div><b>L'application Claude.</b>
+        <p>Téléchargez-la sur <a href="https://claude.ai/download">claude.ai/download</a> et connectez-vous. Lorisse tourne dans l'onglet <b>Code</b> (et dans Cowork)&nbsp;; un chat ordinaire ne la lance pas. L'onglet Code demande un abonnement payant.</p></div></li>
+      <li><div><b>Git, conseillé.</b>
         <p>Il garde l'historique de votre mémoire, pour pouvoir tout annuler. Ouvrez le Terminal et tapez&nbsp;:</p>
         <pre class="cmd">xcode-select --install</pre>
-        <p>S'il répond que c'est déjà installé, c'est bon.</p></li>
-      <li><b>Ajouter Lorisse.</b>
+        <p>S'il répond que c'est déjà installé, c'est bon.</p></div></li>
+      <li><div><b>Ajouter Lorisse.</b>
         <p>Dans l'onglet Code, tapez ces deux lignes, l'une après l'autre&nbsp;:</p>
         <pre class="cmd">/plugin marketplace add whysoserious-wtf/lorisse
 /plugin install lorisse@lorisse</pre>
-        <p>Si l'application ne les accepte pas, on le fera ensemble cet après-midi.</p></li>
-      <li><b>Fermer l'application et la rouvrir.</b></li>
-      <li><b>Dire bonjour.</b>
+        <p>Si l'application ne les accepte pas, on le fera ensemble cet après-midi.</p></div></li>
+      <li><div><b>Fermer l'application et la rouvrir.</b></div></li>
+      <li><div><b>Dire bonjour.</b>
         <p>Ouvrez une nouvelle conversation dans l'onglet Code et écrivez&nbsp;:</p>
         <pre class="cmd">plop</pre>
-        <p>Elle vous propose de créer votre mémoire&nbsp;: un dossier «&nbsp;Lorisse&nbsp;» dans votre dossier personnel. Votre prénom suffit pour commencer. Ensuite, parlez-lui de vous, simplement.</p></li>
+        <p>Elle vous propose de créer votre mémoire&nbsp;: un dossier «&nbsp;Lorisse&nbsp;» dans votre dossier personnel. Votre prénom suffit pour commencer. Ensuite, parlez-lui de vous, simplement.</p></div></li>
     </ol>
     <p class="note"><b>Si ça bloque.</b> Ne forcez pas&nbsp;: notez le message exact, ou faites une capture d'écran, et gardez-le pour cet après-midi.</p>
   </section>
